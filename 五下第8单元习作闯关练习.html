@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五下第八单元 · 漫画的启示 · 作文闯关</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounceIn{0%{transform:scale(0);opacity:0}50%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(76,139,245,.3)}50%{box-shadow:0 0 25px rgba(76,139,245,.6)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes starPop{0%{transform:scale(0) rotate(-20deg);opacity:0}60%{transform:scale(1.3) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(700px) rotate(720deg);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes penMove{0%{transform:translateX(0) rotate(0)}25%{transform:translateX(8px) rotate(5deg)}50%{transform:translateX(0) rotate(0)}75%{transform:translateX(-4px) rotate(-3deg)}100%{transform:translateX(0) rotate(0)}}
+@keyframes shineSweep{0%{left:-100%}100%{left:200%}}
+@keyframes popIn{0%{transform:scale(0) translateY(20px);opacity:0}70%{transform:scale(1.1) translateY(-2px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes checkmark{0%{stroke-dashoffset:30}100%{stroke-dashoffset:0}}
+@keyframes ripple{0%{transform:scale(0);opacity:.6}100%{transform:scale(4);opacity:0}}
+@keyframes treeGrow{0%{transform:scaleY(0);transform-origin:bottom}100%{transform:scaleY(1);transform-origin:bottom}}
+@keyframes personWalk{0%{transform:translateX(-20px);opacity:0}100%{transform:translateX(0);opacity:1}}
+
+:root{--bg:#faf8f0;--card:#fff;--primary:#2b6cb0;--primary-light:#ebf4ff;--accent:#e8a317;--accent-light:#fef9ee;--green:#38a169;--green-light:#f0fff4;--red:#e53e3e;--text:#2d3748;--text2:#718096;--border:#e2e8f0;--shadow:0 2px 12px rgba(0,0,0,.06)}
+
+body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ===== 欢迎屏 ===== */
+#welcome{position:fixed;top:0;left:0;width:100%;height:100%;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#1a365d 0%,#2b6cb0 40%,#4299e1 100%);padding:20px;overflow:hidden}
+.welcome-deco{position:absolute;border-radius:50%;filter:blur(60px);opacity:.15}
+.welcome-deco.d1{width:250px;height:250px;background:#ecc94b;top:-60px;right:-60px}
+.welcome-deco.d2{width:200px;height:200px;background:#48bb78;bottom:-40px;left:-40px}
+.welcome-icon{font-size:56px;animation:bounceIn .8s ease .2s both}
+.welcome-title{font-size:clamp(26px,5vw,44px);font-weight:900;color:#fff;text-align:center;margin:12px 0 6px;animation:fadeIn .8s ease .4s both;letter-spacing:2px}
+.welcome-sub{font-size:clamp(14px,2.8vw,18px);color:rgba(255,255,255,.7);text-align:center;margin-bottom:20px;animation:fadeIn .8s ease .6s both}
+.welcome-book{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px 24px;margin-bottom:24px;max-width:580px;width:100%;animation:fadeIn .8s ease .8s both}
+.welcome-book h3{color:#ecc94b;font-size:16px;margin-bottom:12px;text-align:center;font-weight:700}
+.welcome-book p{color:rgba(255,255,255,.8);font-size:14px;line-height:1.8}
+.welcome-book .book-em{color:#ecc94b;font-weight:700}
+.welcome-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.welcome-step{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 14px;text-align:center;min-width:80px;transition:all .3s}
+.welcome-step:hover{transform:translateY(-3px);background:rgba(255,255,255,.15)}
+.welcome-step .ws-char{font-size:26px;font-weight:900;color:#ecc94b;animation:float 3s ease-in-out infinite}
+.welcome-step:nth-child(2) .ws-char{animation-delay:.3s}
+.welcome-step:nth-child(3) .ws-char{animation-delay:.6s}
+.welcome-step:nth-child(4) .ws-char{animation-delay:.9s}
+.welcome-step .ws-name{font-size:12px;color:rgba(255,255,255,.7);margin-top:2px}
+.start-btn{background:linear-gradient(135deg,#ecc94b,#d69e2e);color:#1a365d;border:none;padding:14px 48px;font-size:18px;font-weight:800;border-radius:40px;cursor:pointer;transition:all .3s;animation:glow 2.5s infinite,fadeIn .8s ease 1s both;letter-spacing:2px;position:relative;overflow:hidden}
+.start-btn:hover{transform:scale(1.06);box-shadow:0 6px 30px rgba(236,201,75,.5)}
+.start-btn::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shineSweep 3s infinite}
+
+/* ===== 主游戏区 ===== */
+#game{display:none;max-width:780px;margin:0 auto;padding:16px}
+.game-top{text-align:center;margin-bottom:14px}
+.game-top h1{font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--primary);letter-spacing:1px}
+.game-top h1 span{color:var(--accent)}
+
+.step-tabs{display:flex;gap:6px;margin-bottom:16px;justify-content:center;flex-wrap:wrap}
+.step-tab{padding:8px 18px;border-radius:24px;cursor:pointer;font-size:14px;font-weight:700;border:2px solid var(--border);background:var(--card);transition:all .3s;color:var(--text2);position:relative}
+.step-tab:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.step-tab.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 3px 12px rgba(43,108,176,.3)}
+.step-tab.done{background:var(--green-light);border-color:var(--green);color:var(--green)}
+.step-tab.locked{opacity:.4;cursor:not-allowed}
+.step-tab .tab-check{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:var(--green);border-radius:50%;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;animation:bounceIn .4s}
+
+.progress-wrap{margin-bottom:16px}
+.progress-bar{background:var(--border);border-radius:8px;height:10px;overflow:hidden;position:relative}
+.progress-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .5s ease;position:relative}
+.progress-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4));animation:shineSweep 2s infinite}
+.progress-text{font-size:12px;color:var(--text2);text-align:right;margin-top:3px}
+
+/* 题目卡片 */
+.q-area{animation:slideUp .4s ease}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.q-num{font-size:13px;color:var(--primary);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q-badge{display:inline-block;font-size:11px;padding:2px 10px;border-radius:20px;vertical-align:middle}
+.q-badge.choice{background:var(--primary-light);color:var(--primary);border:1px solid rgba(43,108,176,.2)}
+.q-badge.writing{background:var(--accent-light);color:var(--accent);border:1px solid rgba(232,163,23,.2)}
+.q-badge.drag{background:var(--green-light);color:var(--green);border:1px solid rgba(56,161,105,.2)}
+.q-badge.comic{background:#fef0f0;color:#e53e3e;border:1px solid rgba(229,62,62,.2)}
+.q-text{font-size:16px;line-height:1.8;margin-bottom:16px;color:var(--text)}
+.q-text .hl{color:var(--primary);font-weight:700;border-bottom:1px dashed var(--primary)}
+
+/* 教材漫画展示区 - 增强版 */
+.comic-panel{background:linear-gradient(135deg,#fefcf3,#f7f0e0);border:2px dashed rgba(232,163,23,.3);border-radius:14px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.comic-panel::before{content:'📖';position:absolute;top:10px;right:14px;font-size:20px;opacity:.3}
+.comic-panel .comic-title{font-size:16px;font-weight:800;color:var(--accent);margin-bottom:12px;text-align:center;letter-spacing:1px}
+.comic-panel .comic-title::before{content:'《';color:var(--primary)}
+.comic-panel .comic-title::after{content:'》';color:var(--primary)}
+
+/* 漫画场景 SVG 绘图 */
+.comic-scene-visual{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid rgba(232,163,23,.15);text-align:center;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative}
+.comic-scene-visual svg{max-width:100%;height:auto}
+
+.comic-scene{font-size:14px;line-height:1.8;color:#555;text-align:left;padding:0 8px}
+.comic-scene b{color:var(--primary)}
+.comic-think{background:var(--primary-light);border:1px solid rgba(43,108,176,.15);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:13px;color:var(--primary)}
+.comic-think::before{content:'💭 想一想：';font-weight:700}
+
+/* 选择题 */
+.options{display:flex;flex-direction:column;gap:8px}
+.option{background:var(--primary-light);border:2px solid rgba(43,108,176,.12);border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .25s;font-size:14px;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden}
+.option:hover{background:rgba(43,108,176,.12);border-color:rgba(43,108,176,.3);transform:translateX(4px)}
+.option .ol{width:28px;height:28px;border-radius:50%;background:rgba(43,108,176,.1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--primary);flex-shrink:0;transition:all .25s}
+.option.correct{background:var(--green-light)!important;border-color:var(--green)!important;animation:bounceIn .4s}
+.option.correct .ol{background:var(--green)!important;color:#fff!important}
+.option.wrong{background:#fff5f5!important;border-color:var(--red)!important;animation:shake .4s}
+.option.wrong .ol{background:var(--red)!important;color:#fff!important}
+.option.disabled{pointer-events:none;opacity:.5}
+.option.disabled.correct{opacity:1}
+.option .ripple{position:absolute;border-radius:50%;background:rgba(43,108,176,.15);animation:ripple .6s ease-out forwards;pointer-events:none}
+
+/* 排序/拖拽 */
+.sort-list{display:flex;flex-direction:column;gap:6px;user-select:none}
+.sort-item{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:12px 16px;transition:all .25s;font-size:14px;display:flex;align-items:center;gap:10px;position:relative}
+.sort-item:hover{border-color:var(--primary);background:var(--primary-light)}
+.sort-item .sn{width:26px;height:26px;border-radius:50%;background:rgba(43,108,176,.1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--primary);flex-shrink:0;transition:all .25s}
+.sort-item .sg{color:#ccc;margin-left:auto;font-size:18px}
+.sort-item.dragging{opacity:.4;transform:scale(.96)}
+.sort-item.selected{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 3px rgba(232,163,23,.2)}
+.sort-item.correct{background:var(--green-light);border-color:var(--green)}
+.sort-item.correct .sn{background:var(--green);color:#fff}
+.sort-item.wrong{background:#fff5f5;border-color:var(--red)}
+.sort-item.wrong .sn{background:var(--red);color:#fff}
+.sort-btns{display:flex;gap:8px;margin-top:10px;align-items:center}
+.sort-hint{font-size:12px;color:var(--text2);margin-left:8px}
+.sort-move-btns{display:flex;flex-direction:column;gap:2px;margin-left:8px}
+.sort-move-btns button{width:26px;height:20px;border:none;border-radius:4px;background:var(--primary-light);color:var(--primary);font-size:10px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.sort-move-btns button:hover{background:var(--primary);color:#fff}
+.sort-move-btns button:disabled{background:#eee;color:#ccc;cursor:not-allowed}
+
+/* 写作引导区 */
+.write-zone{background:linear-gradient(135deg,#fefcf3,#fffdf7);border:2px solid rgba(232,163,23,.25);border-radius:14px;padding:18px;margin-top:12px;position:relative}
+.write-zone::before{content:'✏️';position:absolute;top:-12px;right:16px;font-size:22px;animation:penMove 2s ease-in-out infinite}
+.write-zone h4{color:var(--accent);font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.write-zone .step-label{display:inline-block;background:var(--accent);color:#fff;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:4px}
+.write-zone textarea{width:100%;min-height:110px;border:1.5px solid var(--border);border-radius:10px;padding:12px;font-size:14px;font-family:inherit;line-height:1.8;resize:vertical;transition:border-color .3s,box-shadow .3s;color:var(--text);background:#fff}
+.write-zone textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(43,108,176,.1)}
+.write-zone textarea::placeholder{color:#bbb}
+.write-zone .hint{font-size:12px;color:var(--text2);margin-top:6px;line-height:1.6}
+.write-zone .hint b{color:var(--primary)}
+.write-zone .char-count{font-size:11px;color:var(--text2);text-align:right;margin-top:4px}
+
+/* 参考句式 */
+.ref-box{background:var(--primary-light);border:1px solid rgba(43,108,176,.15);border-radius:10px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7;color:var(--text)}
+.ref-box .ref-title{color:var(--primary);font-weight:700;margin-bottom:4px;font-size:13px}
+.ref-box .ref-line{padding:3px 0;border-bottom:1px dashed rgba(43,108,176,.1)}
+.ref-box .ref-line:last-child{border-bottom:none}
+.ref-box .ref-line .blank{display:inline-block;min-width:50px;border-bottom:1.5px solid var(--primary);color:var(--accent);font-weight:700;margin:0 2px}
+
+.btn-row{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.confirm-btn{background:var(--green);color:#fff;border:none;padding:10px 24px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s}
+.confirm-btn:hover{transform:scale(1.04);box-shadow:0 3px 12px rgba(56,161,105,.3)}
+.confirm-btn:disabled{background:#ccc;cursor:not-allowed;transform:none;box-shadow:none}
+.next-btn{background:linear-gradient(135deg,var(--primary),#3182ce);color:#fff;border:none;padding:10px 28px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;display:none}
+.next-btn:hover{transform:scale(1.04);box-shadow:0 3px 12px rgba(43,108,176,.3)}
+.next-btn.show{display:inline-flex;align-items:center;gap:4px;animation:bounceIn .4s}
+.write-next-btn{background:linear-gradient(135deg,var(--accent),#d69e2e);color:#1a365d;border:none;padding:10px 28px;border-radius:24px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s}
+.write-next-btn:hover{transform:scale(1.04);box-shadow:0 3px 12px rgba(232,163,23,.3)}
+.write-next-btn.show{display:inline-flex;align-items:center;gap:4px;animation:bounceIn .4s}
+
+/* 解析 */
+.explain{background:var(--accent-light);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:14px;animation:fadeIn .4s;font-size:13px;line-height:1.8;color:#6b5a1e}
+.explain .ek{color:var(--accent);font-weight:700}
+.explain-result{font-weight:700;margin-bottom:4px;font-size:14px}
+
+/* 闯关过渡动画 */
+.level-trans{position:fixed;top:0;left:0;width:100%;height:100%;z-index:150;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),#3182ce);flex-direction:column}
+.level-trans.show{display:flex;animation:fadeIn .3s}
+.level-trans .lt-icon{font-size:60px;animation:bounceIn .6s ease .2s both}
+.level-trans .lt-text{font-size:clamp(22px,5vw,36px);font-weight:900;color:#fff;margin-top:12px;animation:fadeIn .6s ease .5s both;letter-spacing:2px}
+.level-trans .lt-sub{font-size:14px;color:rgba(255,255,255,.7);margin-top:6px;animation:fadeIn .6s ease .7s both}
+
+/* 弹窗 */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:20px;padding:30px;max-width:420px;width:100%;text-align:center;animation:bounceIn .5s;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.15)}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.modal-stars{font-size:36px;margin-bottom:10px;letter-spacing:6px}
+.modal-stars .star{display:inline-block;animation:starPop .5s ease both}
+.modal h2{font-size:22px;color:var(--primary);margin-bottom:6px}
+.modal p{color:var(--text2);font-size:14px;margin-bottom:18px;line-height:1.6}
+.modal-btn{background:linear-gradient(135deg,var(--primary),#3182ce);color:#fff;border:none;padding:12px 32px;border-radius:28px;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s}
+.modal-btn:hover{transform:scale(1.05);box-shadow:0 4px 15px rgba(43,108,176,.3)}
+
+/* 完成屏 */
+#complete{display:none;max-width:780px;margin:0 auto;padding:16px}
+.comp-header{text-align:center;margin-bottom:24px;animation:fadeIn 1s}
+.comp-header h1{font-size:clamp(24px,5vw,38px);font-weight:900;color:var(--primary);letter-spacing:1px}
+.comp-header p{color:var(--text2);font-size:15px}
+
+.comp-stats{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.stat-c{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 22px;text-align:center;box-shadow:var(--shadow);animation:fadeIn .5s ease both}
+.stat-c:nth-child(2){animation-delay:.12s}
+.stat-c:nth-child(3){animation-delay:.24s}
+.stat-n{font-size:28px;font-weight:900;color:var(--primary)}
+.stat-l{font-size:11px;color:var(--text2);margin-top:3px;letter-spacing:1px}
+
+.section-t{font-size:18px;font-weight:800;color:var(--primary);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+
+.essay-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;animation:slideUp .5s ease both}
+.essay-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.essay-body{font-size:14px;line-height:2;color:#444}
+.essay-body .p{text-indent:2em;margin-bottom:4px}
+.essay-body .et{text-align:center;font-weight:700;font-size:16px;color:var(--primary);text-indent:0;margin-bottom:10px;letter-spacing:1px}
+.essay-body .ann{color:var(--accent);font-size:12px;font-weight:700;display:inline}
+.essay-body .ann::before{content:'【';color:var(--accent)}
+.essay-body .ann::after{content:'】';color:var(--accent)}
+
+.tips-card{background:var(--accent-light);border:1.5px solid rgba(232,163,23,.2);border-radius:16px;padding:22px;animation:slideUp .5s ease .3s both}
+.tips-list{list-style:none}
+.tips-list li{padding:10px 0;border-bottom:1px solid rgba(232,163,23,.1);display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.7;color:#6b5a1e}
+.tips-list li:last-child{border-bottom:none}
+.tips-list li .ti{font-size:18px;flex-shrink:0}
+.tips-list li strong{color:var(--accent)}
+
+.my-essay-card{background:linear-gradient(135deg,#fefcf3,#fffdf7);border:2px solid rgba(232,163,23,.3);border-radius:16px;padding:22px;margin-bottom:18px;animation:slideUp .5s ease both}
+.my-essay-card h3{color:var(--accent);margin-bottom:12px}
+.my-essay-content{font-size:14px;line-height:2;color:#555;white-space:pre-wrap}
+
+/* AI评分 */
+.ai-score-wrap{background:var(--card);border:2px solid var(--primary-light);border-radius:16px;padding:22px;margin-bottom:18px;animation:slideUp .5s ease both}
+.ai-score-wrap h3{color:var(--primary);margin-bottom:14px;font-size:16px}
+.ai-score-row{display:flex;flex-direction:column;gap:10px}
+.ai-score-item{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:10px;background:var(--primary-light);transition:all .2s}
+.ai-score-item:hover{transform:translateX(3px)}
+.ai-score-tag{font-size:12px;font-weight:800;padding:2px 10px;border-radius:8px;white-space:nowrap;flex-shrink:0}
+.ai-score-tag.score-a{background:#c6f6d5;color:#276749}
+.ai-score-tag.score-b{background:#fefcbf;color:#975a16}
+.ai-score-tag.score-c{background:#fed7d7;color:#c53030}
+.ai-score-tag.score-d{background:#e2e8f0;color:#4a5568}
+.ai-score-detail{flex:1;font-size:13px;line-height:1.6;color:var(--text)}
+.ai-score-detail b{color:var(--primary)}
+.ai-score-total{text-align:center;padding:16px;background:linear-gradient(135deg,var(--primary-light),var(--accent-light));border-radius:12px;margin-top:14px}
+.ai-score-total .total-num{font-size:36px;font-weight:900;color:var(--primary)}
+.ai-score-total .total-label{font-size:13px;color:var(--text2);margin-top:4px}
+.ai-score-total .total-comment{font-size:14px;color:var(--text);margin-top:8px;font-weight:600}
+
+.restart-btn{background:linear-gradient(135deg,var(--primary),#3182ce);color:#fff;border:none;padding:13px 40px;border-radius:28px;font-size:16px;font-weight:700;cursor:pointer;margin:20px auto 0;display:block;transition:all .3s}
+.restart-btn:hover{transform:scale(1.05);box-shadow:0 4px 18px rgba(43,108,176,.3)}
+
+.confetti-box{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:300;overflow:hidden}
+.confetti-p{position:absolute;animation:confetti 3s ease-in forwards}
+
+/* 得分飘字 */
+.score-float{position:fixed;z-index:250;font-size:20px;font-weight:900;color:var(--green);pointer-events:none;animation:fadeIn .3s ease;transition:all 1s ease-out}
+
+@media(max-width:600px){
+  .welcome-steps{flex-direction:column;align-items:center}
+  .q-card{padding:18px 14px}
+  .write-zone textarea{min-height:80px}
+  .step-tab{padding:6px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- 欢迎屏 -->
+<div id="welcome">
+  <div class="welcome-deco d1"></div>
+  <div class="welcome-deco d2"></div>
+  <div class="welcome-icon">📖</div>
+  <div class="welcome-title">漫画的启示 · 作文闯关</div>
+  <div class="welcome-sub">五年级下册 · 第八单元习作</div>
+  <div class="welcome-book">
+    <h3>📚 课本习作要求</h3>
+    <p>漫画给我们的生活带来了无穷的乐趣，不仅能让我们会心一笑，更为重要的是给我们带来了生活的启示。这次习作，让我们写一写从漫画中得到的<span class="book-em">启示</span>。</p>
+    <p style="margin-top:8px">可以从课本中两幅漫画（<span class="book-em">《等着乘凉》</span>和<span class="book-em">《假文盲》</span>）中选择一幅来写，也可以写其他漫画。</p>
+    <div class="welcome-steps">
+      <div class="welcome-step"><div class="ws-char">引</div><div class="ws-name">引入画面</div></div>
+      <div class="welcome-step"><div class="ws-char">描</div><div class="ws-name">描写关键</div></div>
+      <div class="welcome-step"><div class="ws-char">联</div><div class="ws-name">联系生活</div></div>
+      <div class="welcome-step"><div class="ws-char">启</div><div class="ws-name">写出启示</div></div>
+    </div>
+  </div>
+  <button class="start-btn" onclick="startGame()">✏️ 开始闯关写作</button>
+</div>
+
+<!-- 关卡过渡 -->
+<div class="level-trans" id="levelTrans">
+  <div class="lt-icon" id="ltIcon"></div>
+  <div class="lt-text" id="ltText"></div>
+  <div class="lt-sub" id="ltSub"></div>
+</div>
+
+<!-- 主游戏区 -->
+<div id="game">
+  <div class="game-top"><h1>📖 漫画的启示 · <span>闯关写作</span></h1></div>
+  <div class="step-tabs" id="stepTabs"></div>
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+  <div id="questionArea"></div>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- 完成屏 -->
+<div id="complete"></div>
+
+<!-- 彩花 -->
+<div class="confetti-box" id="confettiBox"></div>
+
+<script>
+// ============ 闯关数据：5关 ============
+const STEPS = [
+  {
+    name: '读懂漫画',
+    icon: '👀',
+    desc: '看懂漫画在"说"什么',
+    questions: [
+      {
+        type: 'comic_intro',
+        title: '等着乘凉',
+        author: '华君武',
+        svgId: 'waitCool',
+        scene: '一个人刚栽好一棵<b>小树苗</b>，正提着水壶来浇水，却看见另一个人<b>靠着小树苗坐着</b>。浇水的人问："你干什么？"那个人<b>悠然自得</b>地回答："等着乘凉。"',
+        thinkQ: '乘凉人的行为为什么可笑？',
+        question: '这幅漫画中，乘凉人的行为为什么可笑？',
+        options: ['因为他不会种树','因为他靠的树苗还很小，根本不能乘凉，却想不劳而获','因为他没有带水壶','因为他坐在地上不礼貌'],
+        answer: 1,
+        explain: '小树苗连一片像样的叶子都没有，怎么可能乘凉？乘凉人自己什么也不做，却想享受别人的劳动成果，这就是<span class="ek">不劳而获</span>的可笑之处。'
+      },
+      {
+        type: 'comic_intro',
+        title: '假文盲',
+        author: '',
+        svgId: 'fakeIlliterate',
+        scene: '一个寒冷的冬天，<b>四个身强力壮的男人</b>站在"母子上车处"的通道里。他们有的穿着大衣，有的戴着口罩，<b>对旁边一位抱着孩子的母亲视而不见</b>。那位母亲抱着孩子，在寒风中无奈地看着他们。',
+        thinkQ: '这四个人是真的"文盲"吗？',
+        question: '这四个人是真的"文盲"吗？他们为什么站在"母子上车处"？',
+        options: ['是真的文盲，不认识牌子上的字','不是文盲，他们认识字却假装看不见，为了自己方便','他们是来帮母子占位置的','牌子上写错了位置'],
+        answer: 1,
+        explain: '他们当然识字！看他们的穿着就知道是有文化的人。<span class="ek">明明识字却假装看不见</span>，为了自己的方便无视规则，这才是最可恶的——他们是"假文盲"。'
+      },
+      {
+        type: 'choice',
+        text: '看漫画时，最重要的是看懂什么？',
+        options: ['画面画得漂不漂亮','漫画想讽刺什么人或什么现象','漫画用了几种颜色','漫画是谁画的'],
+        answer: 1,
+        explain: '看漫画最重要的是<span class="ek">理解它的讽刺含义</span>——画家为什么要画这幅画？他想批评什么？想告诉我们什么道理？'
+      }
+    ]
+  },
+  {
+    name: '分析写法',
+    icon: '🔍',
+    desc: '掌握"引描联启"写作法',
+    questions: [
+      {
+        type: 'choice',
+        text: '写"漫画的启示"作文，正确的写作顺序是？',
+        options: ['先写启示，再写画面','先写清楚漫画内容，再写出得到的启示','只写画面就够了','先写自己，再写漫画'],
+        answer: 1,
+        explain: '教材要求<span class="ek">先写清楚漫画的内容，再写出得到的启示</span>。读者得先知道你说的是哪幅漫画，才能理解你的启示。'
+      },
+      {
+        type: 'choice',
+        text: '写漫画内容和写启示，哪个应该详写，哪个略写？',
+        options: ['漫画内容详写，启示略写','漫画内容略写，启示详写','两个都详写','两个都略写'],
+        answer: 1,
+        explain: '<span class="ek">漫画内容略写，启示详写</span>。因为"启示"才是文章的重点——画面大家都能看到，但你的思考和感悟是独一无二的。'
+      },
+      {
+        type: 'drag',
+        text: '请把"引—描—联—启"四步按正确的写作顺序排列：',
+        items: ['联系生活实际，举例说明（联）','简要引入，点明看的什么漫画（引）','点明启示，升华感悟（启）','有侧重地描写漫画画面（描）'],
+        correctOrder: [1, 3, 0, 2],
+        explain: '正确顺序是<span class="ek">引→描→联→启</span>：先引入你看了什么漫画，再描写关键画面，然后联系生活实际展开，最后点明启示、升华感悟。'
+      }
+    ]
+  },
+  {
+    name: '搭建框架',
+    icon: '📐',
+    desc: '以两幅漫画练习联想和结尾',
+    questions: [
+      {
+        type: 'choice',
+        text: '以《等着乘凉》为例，"联"的部分最适合联系什么生活现象？',
+        options: ['有人在公园里种花','有人不努力学习，却想考好成绩（不劳而获）','有人不爱护树木','有人在等公交车'],
+        answer: 1,
+        explain: '《等着乘凉》讽刺的是<span class="ek">不劳而获</span>。生活中最典型的就是：不学习却想考好成绩、不付出却想得到回报。"联"必须紧扣漫画主题！'
+      },
+      {
+        type: 'choice',
+        text: '以《假文盲》为例，"联"的部分可以联系什么？',
+        options: ['有人不遵守交通规则，闯红灯','有人喜欢读书','有人不怕冷','有人坐公交车'],
+        answer: 0,
+        explain: '《假文盲》讽刺的是<span class="ek">明知规则却故意违反</span>。闯红灯、插队、占专用座位……这些行为和"假文盲"本质一样——只为方便自己，无视规则和他人。'
+      },
+      {
+        type: 'choice',
+        text: '下面哪个结尾最有力量？',
+        options: ['"所以我们要做好人"','"让我们做遵守规则的人，不做生活中的\'假文盲\'！"','"漫画很有意思"','"我觉得他们不对"'],
+        answer: 1,
+        explain: '好的结尾要<span class="ek">点明主题+发出号召</span>，用漫画中的关键词呼应主题，让读者读完后有所触动。空洞的口号没有力量。'
+      }
+    ]
+  },
+  {
+    name: '动笔写作',
+    icon: '✏️',
+    desc: '分4步写出一篇完整作文',
+    questions: [
+      {
+        type: 'writing',
+        title: '第一步：写"引"——引入漫画',
+        stepLabel: '引',
+        prompt: '用1-2句话，简要介绍你看了哪幅漫画。',
+        detailPrompt: '想一想：你看了什么漫画？漫画的题目是什么？你的第一感受是什么？',
+        hint: '提示：可以写"我看到了一幅漫画，画的是……"或"今天，我看到了华君武先生的漫画《等着乘凉》，画的是……"',
+        refTitle: '💡 参考句式（带横线的地方换成你自己的内容）',
+        refLines: [
+          '我看到了一幅漫画，画的是<span class="blank">乘凉人</span>的画面。',
+          '今天，我看到了漫画《<span class="blank">等着乘凉</span>》，画的是<span class="blank">一个人靠着刚栽好的小树苗坐着</span>。',
+          '这幅漫画让我<span class="blank">又好气又好笑</span>。'
+        ],
+        partKey: 'yin',
+        minChars: 10
+      },
+      {
+        type: 'writing',
+        title: '第二步：写"描"——描写漫画画面',
+        stepLabel: '描',
+        prompt: '有侧重地描写漫画的关键画面（3-4句话）。',
+        detailPrompt: '记住：略写画面，抓住与主题相关的关键细节！不要像"拍照"什么都写，要像"画速写"只画关键线条。',
+        hint: '提示：抓住人物的动作、表情和对话。比如：乘凉人的姿态、浇水人的反应、小树苗的样子……',
+        refTitle: '💡 参考句式',
+        refLines: [
+          '画面中，<span class="blank">一个戴帽子的人</span>刚栽好一棵<span class="blank">又细又矮的小树苗</span>，正提着水壶来浇水。',
+          '却看见<span class="blank">另一个戴着眼镜的人</span>正靠着小树苗坐着，<span class="blank">悠然自得</span>。',
+          '浇水的人问："<span class="blank">你干什么？</span>"他竟然回答："<span class="blank">等着乘凉。</span>"'
+        ],
+        partKey: 'miao',
+        minChars: 30
+      },
+      {
+        type: 'writing',
+        title: '第三步：写"联"——联系生活实际',
+        stepLabel: '联',
+        prompt: '联系生活实际，举一个与漫画主题相关的具体例子（4-5句话）。',
+        detailPrompt: '这是全文重点，要详写！选1-2个生活实例具体展开，比罗列10个现象更有力量。深度 > 广度！',
+        hint: '提示：以《等着乘凉》为例，可以联想"不劳而获"的生活现象：不学习想考好成绩、不训练想拿冠军、不付出想得到回报……选一个写具体。',
+        refTitle: '💡 参考句式',
+        refLines: [
+          '这让我想起了生活中的<span class="blank">不劳而获</span>现象。',
+          '有的人<span class="blank">平时不努力学习</span>，考试时却想<span class="blank">抄别人的答案</span>；',
+          '有的人<span class="blank">不想付出汗水</span>，却总想着<span class="blank">一步登天</span>。',
+          '殊不知，<span class="blank">没有付出就没有收获</span>，就像那棵还没长大的小树，不可能凭空提供阴凉。'
+        ],
+        partKey: 'lian',
+        minChars: 50
+      },
+      {
+        type: 'writing',
+        title: '第四步：写"启"——点明启示',
+        stepLabel: '启',
+        prompt: '用2-3句话点明漫画给你的启示，升华主题。',
+        detailPrompt: '可以发出号召或用反问句结尾。紧扣漫画主题，让结尾有余味。',
+        hint: '提示：紧扣"不劳而获"的主题，发出号召。好的结尾 = 点明主题 + 发出号召 + 呼应漫画内容。',
+        refTitle: '💡 参考句式',
+        refLines: [
+          '这幅漫画告诉我们：<span class="blank">天下没有免费的午餐</span>，<span class="blank">一分耕耘一分收获</span>。',
+          '只有<span class="blank">脚踏实地</span>地付出努力，才能收获真正的果实。',
+          '让我们<span class="blank">做勤劳的种树人，而不是等乘凉的人</span>吧！'
+        ],
+        partKey: 'qi',
+        minChars: 20
+      }
+    ]
+  },
+  {
+    name: '范文对照',
+    icon: '📝',
+    desc: '对比范文，对照提升',
+    questions: [
+      {
+        type: 'choice',
+        text: '读下面的范文片段，它属于"引描联启"的哪一部分？"有的人平时不努力学习，考试时却想抄别人的答案；有的人不想付出汗水，却总想着一步登天。"',
+        options: ['引（引入）','描（描写）','联（联想）','启（启示）'],
+        answer: 2,
+        explain: '这段话联系了生活中的具体现象，属于<span class="ek">"联"</span>的部分。它把漫画中的"不劳而获"和现实生活中的行为对应起来了。'
+      },
+      {
+        type: 'choice',
+        text: '读范文结尾："让我们做勤劳的种树人，而不是等乘凉的人吧！"这个结尾好在哪里？',
+        options: ['用词华丽','呼应了漫画内容，发出号召，有力地点明了主题','字数够多','引用了名言'],
+        answer: 1,
+        explain: '好的结尾<span class="ek">呼应漫画+发出号召</span>，"种树人"和"乘凉人"直接呼应了《等着乘凉》的漫画内容，让整篇文章首尾呼应、一气呵成。'
+      },
+      {
+        type: 'choice',
+        text: '下面哪篇作文的结构最合理？',
+        options: ['全文都在描写漫画画面，最后一句写启示','开头引入→略写画面→详写联系生活→结尾点明启示','只写自己的感想，不写漫画内容','把漫画从头到尾讲一遍，不加自己的想法'],
+        answer: 1,
+        explain: '最合理的结构是<span class="ek">引→描（略）→联（详）→启</span>，漫画内容略写，联系生活详写，启示有力收束。这是教材明确要求的写法。'
+      }
+    ]
+  }
+];
+
+// ============ 游戏状态 ============
+let curStep = 0, curQ = 0, score = 0, totalAns = 0, correctCnt = 0;
+let stepDone = [false,false,false,false,false];
+let stepCorrect = [0,0,0,0,0];
+let answered = false;
+let myEssay = {yin:'', miao:'', lian:'', qi:''};
+let sortClickFirst = null;
+
+// ============ 启动 ============
+function startGame(){
+  document.getElementById('welcome').style.display='none';
+  curStep=0;curQ=0;score=0;totalAns=0;correctCnt=0;
+  stepDone=[false,false,false,false,false];
+  stepCorrect=[0,0,0,0,0];
+  answered=false;
+  myEssay={yin:'',miao:'',lian:'',qi:''};
+  sortClickFirst=null;
+  showLevelTrans(0, function(){
+    document.getElementById('game').style.display='block';
+    renderTabs(); renderQ();
+  });
+}
+
+// ============ 关卡过渡动画 ============
+function showLevelTrans(stepIdx, callback){
+  const s=STEPS[stepIdx];
+  const el=document.getElementById('levelTrans');
+  document.getElementById('ltIcon').textContent=s.icon;
+  document.getElementById('ltText').textContent='第'+(stepIdx+1)+'关：'+s.name;
+  document.getElementById('ltSub').textContent=s.desc;
+  el.classList.add('show');
+  setTimeout(()=>{
+    el.classList.remove('show');
+    if(callback)callback();
+  },1400);
+}
+
+// ============ 关卡标签 ============
+function renderTabs(){
+  const el=document.getElementById('stepTabs');
+  el.innerHTML=STEPS.map((s,i)=>{
+    let c='step-tab';
+    if(i===curStep)c+=' active';
+    if(stepDone[i])c+=' done';
+    if(i>0&&!stepDone[i-1]&&i!==curStep)c+=' locked';
+    let check=stepDone[i]?'<span class="tab-check">✓</span>':'';
+    return `<div class="${c}" onclick="switchStep(${i})">${check}<span>${s.icon}</span> ${s.name}</div>`;
+  }).join('');
+}
+function switchStep(i){
+  if(i>0&&!stepDone[i-1])return;
+  if(i===curStep)return;
+  curStep=i;curQ=0;answered=false;sortClickFirst=null;
+  showLevelTrans(i, function(){
+    renderTabs();renderQ();
+  });
+}
+
+// ============ 渲染题目 ============
+function renderQ(){
+  answered=false;sortClickFirst=null;
+  const step=STEPS[curStep], q=step.questions[curQ];
+  const area=document.getElementById('questionArea');
+  const totalQ=STEPS.reduce((s,st)=>s+st.questions.length,0);
+  const doneQ=STEPS.slice(0,curStep).reduce((s,st)=>s+st.questions.length,0)+curQ;
+  document.getElementById('progressFill').style.width=(doneQ/totalQ*100)+'%';
+  document.getElementById('progressText').textContent='进度 '+(doneQ)+'/'+totalQ;
+
+  let h=`<div class="q-area"><div class="q-card">`;
+  
+  // 题号和题型标签
+  let badgeClass='choice', badgeText='选择题';
+  if(q.type==='comic_intro'){badgeClass='comic';badgeText='漫画题';}
+  else if(q.type==='writing'){badgeClass='writing';badgeText='写作题';}
+  else if(q.type==='drag'){badgeClass='drag';badgeText='排序题';}
+  
+  h+=`<div class="q-num">${step.icon} ${step.name} · 第${curQ+1}/${step.questions.length}题 <span class="q-badge ${badgeClass}">${badgeText}</span></div>`;
+
+  if(q.type==='comic_intro'){
+    // 漫画展示区：SVG插图 + 场景描述 + 思考题 + 选择题
+    h+=`<div class="comic-panel">`;
+    h+=`<div class="comic-title">${q.title}</div>`;
+    h+=`<div class="comic-scene-visual" id="comicVisual">${getComicSVG(q.svgId)}</div>`;
+    h+=`<div class="comic-scene">${q.scene}</div>`;
+    h+=`<div class="comic-think">${q.thinkQ}</div>`;
+    h+=`</div>`;
+    h+=`<div class="q-text">${q.question}</div>`;
+    h+=renderOptions(q);
+  } else if(q.type==='choice'){
+    h+=`<div class="q-text">${q.text}</div>`;
+    h+=renderOptions(q);
+  } else if(q.type==='drag'){
+    h+=`<div class="q-text">${q.text}</div>`;
+    h+=renderDrag(q);
+  } else if(q.type==='writing'){
+    h+=renderWriting(q);
+  }
+
+  h+=`</div><div id="explainArea"></div>`;
+  h+=`<div class="btn-row">`;
+  
+  if(q.type==='writing'){
+    h+=`<button class="write-next-btn" id="writeNextBtn" onclick="nextQ()">${curQ>=step.questions.length-1?'✅ 完成写作，查看成果 →':'写好了，下一步 →'}</button>`;
+  } else {
+    h+=`<button class="next-btn" id="nextBtn" onclick="nextQ()">下一题 →</button>`;
+  }
+  
+  h+=`</div></div>`;
+  area.innerHTML=h;
+  
+  // 写作题：恢复之前写的内容
+  if(q.type==='writing'){
+    const ta=document.getElementById('writeArea');
+    if(ta && myEssay[q.partKey]){
+      ta.value=myEssay[q.partKey];
+      updateCharCount();
+    }
+  }
+}
+
+// ============ 漫画SVG插图 ============
+function getComicSVG(id){
+  if(id==='waitCool'){
+    return `<svg viewBox="0 0 400 220" width="380" height="200" xmlns="http://www.w3.org/2000/svg">
+      <!-- 地面 -->
+      <rect x="0" y="190" width="400" height="30" fill="#c8e6c9" rx="4"/>
+      <!-- 小树苗 -->
+      <rect x="195" y="140" width="6" height="52" fill="#8d6e63" rx="2"/>
+      <ellipse cx="198" cy="138" rx="18" ry="22" fill="#81c784" opacity=".85"/>
+      <ellipse cx="188" cy="130" rx="12" ry="14" fill="#a5d6a7" opacity=".7"/>
+      <ellipse cx="210" cy="132" rx="10" ry="12" fill="#66bb6a" opacity=".7"/>
+      <!-- 乘凉人（靠着树坐） -->
+      <circle cx="220" cy="158" r="12" fill="#ffcc80"/>
+      <rect x="210" y="168" width="18" height="22" fill="#5c6bc0" rx="3"/>
+      <rect x="210" y="168" width="5" height="22" fill="#7986cb" rx="2"/>
+      <line x1="214" y1="190" x2="210" y2="210" stroke="#5c6bc0" stroke-width="3" stroke-linecap="round"/>
+      <line x1="224" y1="190" x2="228" y2="210" stroke="#5c6bc0" stroke-width="3" stroke-linecap="round"/>
+      <rect x="208" y="170" width="10" height="14" fill="#7986cb" rx="2" opacity=".5"/>
+      <!-- 眼镜 -->
+      <circle cx="217" cy="155" r="4" fill="none" stroke="#555" stroke-width="1"/>
+      <circle cx="225" cy="155" r="4" fill="none" stroke="#555" stroke-width="1"/>
+      <line x1="221" y1="155" x2="223" y2="155" stroke="#555" stroke-width="1"/>
+      <!-- 嘴巴微笑 -->
+      <path d="M217 161 Q221 165 225 161" fill="none" stroke="#555" stroke-width="1.2"/>
+      <!-- 浇水人 -->
+      <circle cx="140" cy="158" r="12" fill="#ffcc80"/>
+      <rect x="130" y="168" width="18" height="22" fill="#ef5350" rx="3"/>
+      <line x1="134" y1="190" x2="130" y2="210" stroke="#ef5350" stroke-width="3" stroke-linecap="round"/>
+      <line x1="144" y1="190" x2="148" y2="210" stroke="#ef5350" stroke-width="3" stroke-linecap="round"/>
+      <!-- 帽子 -->
+      <rect x="130" y="146" width="22" height="5" fill="#c62828" rx="2"/>
+      <rect x="134" y="138" width="14" height="10" fill="#c62828" rx="3"/>
+      <!-- 水壶 -->
+      <rect x="150" y="172" width="16" height="12" fill="#78909c" rx="3"/>
+      <rect x="158" y="166" width="6" height="8" fill="#78909c" rx="2"/>
+      <line x1="164" y1="178" x2="172" y2="182" stroke="#90a4ae" stroke-width="2"/>
+      <!-- 水滴 -->
+      <circle cx="172" cy="186" r="2" fill="#42a5f5" opacity=".6"/>
+      <circle cx="168" cy="188" r="1.5" fill="#42a5f5" opacity=".4"/>
+      <!-- 问号 -->
+      <text x="126" y="148" font-size="14" fill="#e53935" font-weight="bold">？</text>
+      <!-- 对话气泡 - 乘凉人 -->
+      <rect x="236" y="138" width="68" height="24" fill="#fff" stroke="#bbb" rx="10" ry="10"/>
+      <polygon points="238,152 246,156 240,162" fill="#fff" stroke="#bbb" stroke-linejoin="round"/>
+      <text x="244" y="155" font-size="10" fill="#555">等着乘凉</text>
+      <!-- 对话气泡 - 浇水人 -->
+      <rect x="110" y="128" width="52" height="22" fill="#fff" stroke="#bbb" rx="10" ry="10"/>
+      <text x="116" y="144" font-size="10" fill="#555">你干什么？</text>
+    </svg>`;
+  } else if(id==='fakeIlliterate'){
+    return `<svg viewBox="0 0 400 220" width="380" height="200" xmlns="http://www.w3.org/2000/svg">
+      <!-- 地面 -->
+      <rect x="0" y="195" width="400" height="25" fill="#e0e0e0" rx="4"/>
+      <!-- 栏杆/通道 -->
+      <rect x="120" y="40" width="160" height="155" fill="#f5f5f5" stroke="#bbb" stroke-width="1.5" rx="6"/>
+      <!-- 牌子 -->
+      <rect x="145" y="20" width="110" height="30" fill="#1565c0" rx="5"/>
+      <text x="200" y="40" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">母子上车处</text>
+      <line x1="200" y1="50" x2="200" y2="60" stroke="#888" stroke-width="2"/>
+      <!-- 四个男人 -->
+      <g transform="translate(145,80)">
+        <circle cx="15" cy="0" r="10" fill="#ffcc80"/><rect x="6" y="10" width="18" height="20" fill="#37474f" rx="3"/>
+        <rect x="6" y="-6" width="18" height="8" fill="#546e7a" rx="2"/>
+        <line x1="10" y1="30" x2="8" y2="55" stroke="#37474f" stroke-width="2.5"/><line x1="20" y1="30" x2="22" y2="55" stroke="#37474f" stroke-width="2.5"/>
+      </g>
+      <g transform="translate(185,80)">
+        <circle cx="15" cy="0" r="10" fill="#ffcc80"/><rect x="6" y="10" width="18" height="20" fill="#455a64" rx="3"/>
+        <rect x="4" y="-8" width="22" height="10" fill="#546e7a" rx="2"/>
+        <circle cx="15" cy="-3" r="8" fill="#546e7a"/>
+        <circle cx="12" cy="-4" r="1.5" fill="#fff"/><circle cx="18" cy="-4" r="1.5" fill="#fff"/>
+        <line x1="10" y1="30" x2="8" y2="55" stroke="#455a64" stroke-width="2.5"/><line x1="20" y1="30" x2="22" y2="55" stroke="#455a64" stroke-width="2.5"/>
+      </g>
+      <g transform="translate(218,80)">
+        <circle cx="15" cy="0" r="10" fill="#ffcc80"/><rect x="6" y="10" width="18" height="20" fill="#1b5e20" rx="3"/>
+        <line x1="10" y1="30" x2="8" y2="55" stroke="#1b5e20" stroke-width="2.5"/><line x1="20" y1="30" x2="22" y2="55" stroke="#1b5e20" stroke-width="2.5"/>
+        <circle cx="15" cy="-4" r="7" fill="none" stroke="#555" stroke-width="1"/>
+      </g>
+      <g transform="translate(250,80)">
+        <circle cx="15" cy="0" r="10" fill="#ffcc80"/><rect x="6" y="10" width="18" height="20" fill="#4a148c" rx="3"/>
+        <rect x="4" y="-4" width="22" height="6" fill="#6a1b9a" rx="2"/>
+        <line x1="10" y1="30" x2="8" y2="55" stroke="#4a148c" stroke-width="2.5"/><line x1="20" y1="30" x2="22" y2="55" stroke="#4a148c" stroke-width="2.5"/>
+      </g>
+      <!-- 母子 -->
+      <g transform="translate(50,100)">
+        <circle cx="12" cy="0" r="9" fill="#ffcc80"/>
+        <rect x="4" y="9" width="16" height="18" fill="#e91e63" rx="3"/>
+        <line x1="8" y1="27" x2="6" y2="50" stroke="#e91e63" stroke-width="2"/><line x1="16" y1="27" x2="18" y2="50" stroke="#e91e63" stroke-width="2"/>
+        <!-- 婴儿 -->
+        <circle cx="4" cy="6" r="5" fill="#ffe0b2"/>
+        <ellipse cx="4" cy="14" rx="4" ry="5" fill="#ff9800"/>
+      </g>
+      <!-- 风雪效果 -->
+      <text x="60" y="140" font-size="10" fill="#90a4ae">❄️</text>
+      <text x="90" y="160" font-size="8" fill="#90a4ae">❄</text>
+      <text x="350" y="120" font-size="10" fill="#90a4ae">❄️</text>
+      <text x="330" y="170" font-size="8" fill="#90a4ae">❄</text>
+      <!-- 无奈表情 -->
+      <text x="48" y="90" font-size="12" fill="#9e9e9e">……</text>
+    </svg>`;
+  }
+  return '';
+}
+
+// ============ 选择题 ============
+function renderOptions(q){
+  const lb=['A','B','C','D'];
+  return '<div class="options">'+q.options.map((o,i)=>`<div class="option" id="opt${i}" onclick="checkChoice(${i},event)"><span class="ol">${lb[i]}</span><span>${o}</span></div>`).join('')+'</div>';
+}
+
+function checkChoice(i, evt){
+  if(answered)return;
+  const q=STEPS[curStep].questions[curQ];
+  answered=true;totalAns++;
+  const ok=i===q.answer;
+  if(ok){correctCnt++;stepCorrect[curStep]++;score+=10;showScoreFloat(evt);}
+  
+  document.querySelectorAll('.option').forEach((el,j)=>{
+    el.classList.add('disabled');
+    if(j===q.answer)el.classList.add('correct');
+    if(j===i&&!ok)el.classList.add('wrong');
+  });
+  showExplain(q.explain,ok);
+}
+
+// 得分飘字效果
+function showScoreFloat(evt){
+  const el=document.createElement('div');
+  el.className='score-float';
+  el.textContent='+10分 🎉';
+  el.style.left=(evt?evt.clientX:300)+'px';
+  el.style.top=(evt?evt.clientY:300)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>{el.style.transform='translateY(-60px)';el.style.opacity='0';},50);
+  setTimeout(()=>{el.remove();},1100);
+}
+
+// ============ 排序题 ============
+function renderDrag(q){
+  // 打乱顺序
+  let shuffled=q.items.map((it,i)=>({text:it,origIdx:i}));
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  
+  let h='<div class="sort-list" id="sortList">';
+  shuffled.forEach((it,i)=>{
+    h+=`<div class="sort-item" data-idx="${it.origIdx}">`;
+    h+=`<span class="sn">${i+1}</span>`;
+    h+=`<span style="flex:1">${it.text}</span>`;
+    h+=`<div class="sort-move-btns">`;
+    h+=`<button onclick="moveItem(this,-1)">▲</button>`;
+    h+=`<button onclick="moveItem(this,1)">▼</button>`;
+    h+=`</div>`;
+    h+=`</div>`;
+  });
+  h+='</div>';
+  h+=`<div class="sort-btns"><button class="confirm-btn" id="sortConfirmBtn" onclick="checkDrag()">✅ 确认排序</button><span class="sort-hint">💡 点击 ▲▼ 调整顺序</span></div>`;
+  return h;
+}
+
+function moveItem(btn,dir){
+  if(answered)return;
+  const l=document.getElementById('sortList');
+  if(!l)return;
+  const items=[...l.querySelectorAll('.sort-item')];
+  
+  // 通过按钮找到当前所在的sort-item，再算索引
+  const myItem=btn.closest('.sort-item');
+  const idx=items.indexOf(myItem);
+  if(idx===-1)return;
+  if(idx+dir<0||idx+dir>=items.length)return;
+  
+  const target=items[idx+dir];
+  
+  // 交换DOM位置
+  if(dir<0){
+    l.insertBefore(myItem,target);
+  } else {
+    l.insertBefore(target,myItem);
+  }
+  
+  // 重新渲染按钮状态
+  refreshMoveBtns();
+}
+
+function refreshMoveBtns(){
+  const l=document.getElementById('sortList');
+  if(!l)return;
+  const items=[...l.querySelectorAll('.sort-item')];
+  items.forEach((item,i)=>{
+    const btns=item.querySelectorAll('.sort-move-btns button');
+    if(btns[0])btns[0].disabled=(i===0);
+    if(btns[1])btns[1].disabled=(i===items.length-1);
+    item.querySelector('.sn').textContent=i+1;
+  });
+}
+
+function checkDrag(){
+  if(answered)return;
+  const q=STEPS[curStep].questions[curQ];
+  answered=true;totalAns++;
+  const items=[...document.querySelectorAll('.sort-item')];
+  const cur=items.map(e=>+e.dataset.idx);
+  const ok=JSON.stringify(cur)===JSON.stringify(q.correctOrder);
+  if(ok){correctCnt++;stepCorrect[curStep]++;score+=10;}
+  
+  items.forEach((el,i)=>{
+    const isCorrect=cur[i]===q.correctOrder[i];
+    el.classList.add(isCorrect?'correct':'wrong');
+    el.style.cursor='default';
+    const btns=el.querySelector('.sort-move-btns');
+    if(btns)btns.style.display='none';
+  });
+  
+  const btn=document.getElementById('sortConfirmBtn');
+  if(btn)btn.disabled=true;
+  showExplain(q.explain,ok);
+}
+
+// ============ 写作题 ============
+function renderWriting(q){
+  let h=`<div class="q-text" style="font-size:17px;font-weight:700;color:var(--primary)">${q.title}</div>`;
+  h+=`<div class="write-zone">`;
+  h+=`<h4>${q.prompt} <span class="step-label">${q.stepLabel}</span></h4>`;
+  if(q.detailPrompt)h+=`<div class="hint" style="margin-bottom:8px;margin-top:0">${q.detailPrompt}</div>`;
+  h+=`<textarea id="writeArea" placeholder="在这里写下你的内容……" oninput="onWriteInput()">${myEssay[q.partKey]||''}</textarea>`;
+  h+=`<div class="char-count" id="charCount">已写 0 字</div>`;
+  h+=`<div class="hint">${q.hint}</div>`;
+  h+=`<div class="ref-box"><div class="ref-title">${q.refTitle}</div>`;
+  q.refLines.forEach(l=>{h+=`<div class="ref-line">${l}</div>`;});
+  h+=`</div></div>`;
+  return h;
+}
+
+function onWriteInput(){
+  saveEssay();
+  updateCharCount();
+}
+
+function updateCharCount(){
+  const ta=document.getElementById('writeArea');
+  const el=document.getElementById('charCount');
+  if(ta&&el){
+    const len=ta.value.replace(/\s/g,'').length;
+    const q=STEPS[curStep].questions[curQ];
+    const min=q.minChars||0;
+    let color=len>=min?'var(--green)':'var(--text2)';
+    el.style.color=color;
+    el.textContent='已写 '+len+' 字'+(min>0?' (建议至少'+min+'字)':'');
+  }
+}
+
+function saveEssay(){
+  const q=STEPS[curStep].questions[curQ];
+  if(q.type==='writing'){
+    const ta=document.getElementById('writeArea');
+    if(ta)myEssay[q.partKey]=ta.value;
+  }
+}
+
+// ============ 解析 ============
+function showExplain(text,ok){
+  const a=document.getElementById('explainArea');
+  if(!a)return;
+  a.innerHTML=`<div class="explain"><div class="explain-result" style="color:${ok?'var(--green)':'var(--red)'}">${ok?'✅ 回答正确！':'❌ 再想想，看看解析：'}</div><div>${text}</div></div>`;
+  const btn=document.getElementById('nextBtn');
+  if(btn)btn.classList.add('show');
+}
+
+// ============ 下一题 ============
+function nextQ(){
+  saveEssay();
+  const step=STEPS[curStep];
+  curQ++;
+  if(curQ>=step.questions.length){
+    // 写作题每步也算完成
+    stepDone[curStep]=true;
+    showStepDone();
+    return;
+  }
+  // 切题动画
+  const area=document.getElementById('questionArea');
+  area.style.opacity='0';area.style.transform='translateY(12px)';
+  setTimeout(()=>{
+    area.style.transition='all .3s';
+    renderQ();
+    area.style.opacity='1';area.style.transform='translateY(0)';
+  },200);
+}
+
+// ============ 通关弹窗 ============
+function showStepDone(){
+  const step=STEPS[curStep];
+  // 写作关不计正确率，用完成度
+  const isWriting=curStep===3;
+  let stars=1;
+  if(isWriting){
+    const hasAny=myEssay.yin||myEssay.miao||myEssay.lian||myEssay.qi;
+    const hasAll=myEssay.yin&&myEssay.miao&&myEssay.lian&&myEssay.qi;
+    stars=hasAll?3:hasAny?2:1;
+  } else {
+    const c=stepCorrect[curStep],t=step.questions.length;
+    stars=c===t?3:c>=t*0.6?2:1;
+  }
+  
+  let sh='';for(let i=0;i<3;i++)sh+=`<span class="star" style="animation-delay:${i*.2}s">${i<stars?'⭐':'☆'}</span>`;
+  
+  const isLast=curStep>=STEPS.length-1;
+  const nextIcon=isLast?'📖':STEPS[curStep+1].icon;
+  
+  document.getElementById('modalContent').innerHTML=`
+    <div class="modal-stars">${sh}</div>
+    <h2>${step.icon} "${step.name}"通关！</h2>
+    <p>${isWriting?'你已经完成了四步写作！':'答对 '+stepCorrect[curStep]+'/'+step.questions.length+' 题'+(stars===3?'，满分通关！🌟':stars===2?'，继续加油！👍':'，再接再厉！💪')}</p>
+    <button class="modal-btn" onclick="closeModal()">${isLast?'📖 查看我的作文和范文':'进入下一关 → '+nextIcon}</button>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+  launchConfetti();
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+  if(curStep>=STEPS.length-1){
+    showComplete();
+  } else {
+    curStep++;curQ=0;answered=false;sortClickFirst=null;
+    showLevelTrans(curStep, function(){
+      renderTabs();renderQ();
+    });
+  }
+}
+
+// ============ AI作文评分 ============
+function scoreEssayPart(key,text){
+  const t=(text||'').trim();
+  const len=t.replace(/\s/g,'').length;
+  let score=0,comment='',tag='score-d',label='待完善';
+  
+  if(key==='yin'){
+    // 引：引入漫画，点明题目
+    const hasComic=/漫画|等着乘凉|假文盲|华君武/.test(t);
+    if(len>=15&&hasComic){score=90;tag='score-a';label='优秀';comment='很好地引入了漫画，点明了题目！';}
+    else if(len>=10&&hasComic){score=75;tag='score-b';label='良好';comment='引入了漫画，但可以更简洁有力。';}
+    else if(len>=5){score=60;tag='score-c';label='合格';comment='有引入，但缺少漫画名称或题目。';}
+    else{score=40;tag='score-d';label='待完善';comment='建议写明看了什么漫画，题目是什么。';}
+  } else if(key==='miao'){
+    // 描：描写画面，抓住关键
+    const hasDetail=/树苗|浇水|乘凉|坐着|眼镜|悠然|帽子|水壶|动作|表情/.test(t);
+    if(len>=50&&hasDetail){score=90;tag='score-a';label='优秀';comment='描写生动，抓住了关键细节！';}
+    else if(len>=30&&hasDetail){score=75;tag='score-b';label='良好';comment='有画面描写，可以加入更多人物动作和表情。';}
+    else if(len>=15){score=60;tag='score-c';label='合格';comment='有描写，但缺少具体的画面细节。';}
+    else{score=40;tag='score-d';label='待完善';comment='建议描写漫画中的关键人物、动作和对话。';}
+  } else if(key==='lian'){
+    // 联：联系生活，举例具体
+    const hasExample=/同学|学习|考试|抄|努力|付出|训练|比赛|生活|身边/.test(t);
+    const hasTheme=/不劳而获|付出|收获|努力|勤奋|懒惰/.test(t);
+    if(len>=80&&hasExample&&hasTheme){score=90;tag='score-a';label='优秀';comment='联系生活很具体，例子生动，紧扣主题！';}
+    else if(len>=50&&(hasExample||hasTheme)){score=75;tag='score-b';label='良好';comment='联系了生活，例子可以更具体一些。';}
+    else if(len>=30){score=60;tag='score-c';label='合格';comment='有联系生活，但缺少具体例子或没有紧扣主题。';}
+    else{score=40;tag='score-d';label='待完善';comment='建议举一个生活中的具体例子，紧扣"不劳而获"主题。';}
+  } else if(key==='qi'){
+    // 启：点明启示，升华主题
+    const hasMoral=/启示|道理|告诉我们|应该|让我们|收获|努力|付出/.test(t);
+    const hasCall=/让我们|不要|应该|做|不做/.test(t);
+    if(len>=40&&hasMoral&&hasCall){score=90;tag='score-a';label='优秀';comment='启示深刻，结尾有力，发出了号召！';}
+    else if(len>=25&&hasMoral){score=75;tag='score-b';label='良好';comment='点明了启示，结尾可以更有力一些。';}
+    else if(len>=15){score=60;tag='score-c';label='合格';comment='有启示，但缺少明确的观点或号召。';}
+    else{score=40;tag='score-d';label='待完善';comment='建议点明漫画给你的启示，可以用"让我们……"发出号召。';}
+  }
+  
+  return {score,comment,tag,label,key};
+}
+
+function getTotalComment(avg){
+  if(avg>=85)return {text:'🌟 太棒了！你的作文结构完整，内容充实，是一篇优秀的漫画启示作文！',emoji:'🏆'};
+  if(avg>=70)return {text:'👍 写得不错！"引描联启"四步基本完整，再打磨一下细节会更出色。',emoji:'🎉'};
+  if(avg>=55)return {text:'💪 有进步空间！四步框架已搭好，重点加强"联系生活"和"点明启示"部分。',emoji:'📈'};
+  return {text:'📚 加油！按照"引描联启"四步再写一遍，对照范文学习，你会越写越好！',emoji:'📖'};
+}
+
+function renderAIScore(){
+  const parts=[
+    {key:'yin',name:'引·引入漫画'},
+    {key:'miao',name:'描·描写画面'},
+    {key:'lian',name:'联·联系生活'},
+    {key:'qi',name:'启·点明启示'}
+  ];
+  
+  let rows='';
+  let totalScore=0,validParts=0;
+  
+  parts.forEach(p=>{
+    const s=scoreEssayPart(p.key,myEssay[p.key]);
+    totalScore+=s.score;
+    if(myEssay[p.key]&&myEssay[p.key].trim().length>0)validParts++;
+    rows+=`
+      <div class="ai-score-item">
+        <span class="ai-score-tag ${s.tag}">${s.label} ${s.score}分</span>
+        <div class="ai-score-detail"><b>${p.name}：</b>${s.comment}</div>
+      </div>
+    `;
+  });
+  
+  const avg=validParts>0?Math.round(totalScore/validParts):0;
+  const tc=getTotalComment(avg);
+  
+  return `
+    <div class="ai-score-wrap">
+      <h3>🤖 AI作文评分</h3>
+      <div class="ai-score-row">${rows}</div>
+      <div class="ai-score-total">
+        <div class="total-num">${avg}</div>
+        <div class="total-label">综合评分（满分100）</div>
+        <div class="total-comment">${tc.text}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ============ 完成屏 ============
+function showComplete(){
+  document.getElementById('game').style.display='none';
+  const total=STEPS.reduce((s,st)=>s+st.questions.length,0);
+  const pct=Math.round(correctCnt/total*100);
+  const emoji=pct>=90?'🏆':pct>=70?'🎉':pct>=50?'💪':'📚';
+
+  // 拼接孩子的作文
+  const myFull=(myEssay.yin||'（未填写）')+'\n\n'+(myEssay.miao||'（未填写）')+'\n\n'+(myEssay.lian||'（未填写）')+'\n\n'+(myEssay.qi||'（未填写）');
+
+  // 范文（以《等着乘凉》为例，标注"引描联启"）
+  const modelEssay=`<div class="et">等着乘凉？不，做个种树人！</div>
+<div class="p"><span class="ann">引</span>今天，我看到了华君武先生的一幅漫画《等着乘凉》，画中的场景让我又好气又好笑。</div>
+<div class="p"><span class="ann">描</span>画面中，一个戴帽子的人刚栽好一棵又细又矮的小树苗，正提着水壶准备浇水。可他走近一看，竟然有一个人戴着眼镜，靠在小树苗旁边坐着，悠然自得。种树的人奇怪地问："你干什么？"那人理直气壮地回答："等着乘凉。"</div>
+<div class="p"><span class="ann">联</span>小树苗那么小，连一片像样的叶子都没有，怎么可能乘凉呢？那个乘凉人自己什么也不做，却想享受别人的劳动成果，真是太可笑了！这让我想起了生活中那些"不劳而获"的人：有的人平时不努力学习，考试时却想抄别人的答案；有的人不想付出汗水，却总想着一步登天；有的人不愿意吃苦训练，却幻想站上领奖台。殊不知，没有付出就没有收获，就像那棵还没长大的小树，不可能凭空提供阴凉。</div>
+<div class="p"><span class="ann">启</span>这幅漫画告诉我们：天下没有免费的午餐，一分耕耘一分收获。只有脚踏实地付出努力，才能收获真正的果实。让我们做勤劳的种树人，而不是等着乘凉的人吧！</div>`;
+
+  document.getElementById('complete').style.display='block';
+  document.getElementById('complete').innerHTML=`
+    <div class="comp-header"><h1>${emoji} 闯关完成！</h1><p>你已经学会了"引描联启"写作法，完成了自己的漫画启示作文！</p></div>
+    <div class="comp-stats">
+      <div class="stat-c"><div class="stat-n">${score}</div><div class="stat-l">总得分</div></div>
+      <div class="stat-c"><div class="stat-n">${correctCnt}/${total}</div><div class="stat-l">正确题数</div></div>
+      <div class="stat-c"><div class="stat-n">${pct}%</div><div class="stat-l">正确率</div></div>
+    </div>
+
+    <div class="section-t">📝 我的作文</div>
+    <div class="my-essay-card">
+      <h3>✏️ 我写的《漫画的启示》</h3>
+      <div class="my-essay-content">${myFull}</div>
+    </div>
+
+    ${renderAIScore()}
+
+    <div class="section-t">📖 对照范文</div>
+    <div class="essay-card">
+      <div class="essay-body">${modelEssay}</div>
+    </div>
+
+    <div class="section-t">💡 写作提升建议</div>
+    <div class="tips-card">
+      <ul class="tips-list">
+        <li><span class="ti">👀</span><div><strong>观察3遍再动笔</strong>：第1遍看整体，第2遍看人物动作表情，第3遍想漫画讽刺什么。急着写容易偏题。</div></li>
+        <li><span class="ti">📐</span><div><strong>"描"要略写抓重点</strong>：不要像"拍照"什么都写，像"画速写"只画关键线条。与主题无关的细节一笔带过。</div></li>
+        <li><span class="ti">🔗</span><div><strong>"联"是全文核心</strong>：选1-2个生活实例具体展开，比罗列10个现象更有力量。深度 > 广度！</div></li>
+        <li><span class="ti">🌟</span><div><strong>"启"要呼应主题</strong>：结尾用漫画关键词发出号召，如"做种树人，不做乘凉人"，首尾呼应更有力。</div></li>
+        <li><span class="ti">✂️</span><div><strong>比例建议</strong>：引（10%）→ 描（20%）→ 联（50%）→ 启（20%）。"联"占一半篇幅！</div></li>
+        <li><span class="ti">🎯</span><div><strong>标题要亮眼</strong>：好标题 = 主题词 + 体裁。如"等着乘凉？不，做个种树人！"</div></li>
+        <li><span class="ti">🔄</span><div><strong>写完大声朗读</strong>：检查"引描联启"四步是否完整，逻辑是否通顺，是否紧扣漫画主题。</div></li>
+      </ul>
+    </div>
+
+    <button class="restart-btn" onclick="restartGame()">🔄 再闯一次</button>
+  `;
+  launchConfetti();setTimeout(()=>launchConfetti(),1200);
+}
+
+function restartGame(){
+  document.getElementById('complete').style.display='none';
+  document.getElementById('welcome').style.display='flex';
+}
+
+// ============ 彩花 ============
+function launchConfetti(){
+  const c=document.getElementById('confettiBox');
+  const colors=['#ecc94b','#4299e1','#48bb78','#e53e3e','#9f7aea','#ed8936','#38b2ac'];
+  for(let i=0;i<50;i++){
+    const p=document.createElement('div');p.className='confetti-p';
+    p.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*2}s;animation-duration:${2+Math.random()*2}s;width:${5+Math.random()*8}px;height:${5+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};`;
+    c.appendChild(p);
+  }
+  setTimeout(()=>{c.innerHTML='';},5000);
+}
+</script>
+</body>
+</html>
